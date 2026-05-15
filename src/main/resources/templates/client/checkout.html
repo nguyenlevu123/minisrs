@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh toán</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/products}">Trang chủ</a>
+    <a th:href="@{/cart}">Giỏ hàng</a>
+</nav>
+<main>
+    <h1>Thanh toán</h1>
+    <form class="form" th:action="@{/checkout}" th:object="${checkoutForm}" method="post">
+        <label>Họ tên
+            <input type="text" th:field="*{customerName}">
+            <span class="error" th:errors="*{customerName}"></span>
+        </label>
+        <label>Số điện thoại
+            <input type="text" th:field="*{phone}">
+            <span class="error" th:errors="*{phone}"></span>
+        </label>
+        <label>Địa chỉ giao hàng
+            <textarea th:field="*{address}"></textarea>
+            <span class="error" th:errors="*{address}"></span>
+        </label>
+        <strong th:text="'Tổng thanh toán: ' + ${#numbers.formatDecimal(total, 0, 'COMMA', 0, 'POINT')} + ' VND'"></strong>
+        <button type="submit">Xác nhận đặt hàng</button>
+    </form>
+</main>
+</body>
+</html>

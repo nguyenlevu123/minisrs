@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/products}">Trang chủ</a>
+    <a th:href="@{/admin/categories}">Danh mục</a>
+    <a th:href="@{/admin/products}">Sản phẩm</a>
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+</nav>
+<main>
+    <div class="page-title">
+        <h1>Quản lý sản phẩm</h1>
+        <a class="button" th:href="@{/admin/products/new}">Thêm sản phẩm</a>
+    </div>
+    <p class="success" th:if="${success}" th:text="${success}"></p>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Tồn kho</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product : ${products}">
+            <td th:text="${product.id}"></td>
+            <td th:text="${product.name}"></td>
+            <td th:text="${product.category != null ? product.category.name : ''}"></td>
+            <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"></td>
+            <td th:text="${product.stock}"></td>
+            <td class="actions">
+                <a class="button secondary" th:href="@{/admin/products/{id}/edit(id=${product.id})}">Sửa</a>
+                <form th:action="@{/admin/products/{id}/delete(id=${product.id})}" method="post">
+                    <button class="danger" type="submit">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

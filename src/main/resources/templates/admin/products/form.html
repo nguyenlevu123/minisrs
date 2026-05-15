@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/admin/categories}">Danh mục</a>
+    <a th:href="@{/admin/products}">Sản phẩm</a>
+</nav>
+<main>
+    <h1 th:text="${product.id == null ? 'Thêm sản phẩm' : 'Sửa sản phẩm'}"></h1>
+    <form class="form" th:action="@{/admin/products}" th:object="${product}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <label>Tên sản phẩm
+            <input type="text" th:field="*{name}">
+            <span class="error" th:errors="*{name}"></span>
+        </label>
+        <label>Danh mục
+            <select th:field="*{category.id}">
+                <option value="">-- Chọn danh mục --</option>
+                <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+            </select>
+        </label>
+        <label>Giá
+            <input type="number" min="0" step="1000" th:field="*{price}">
+            <span class="error" th:errors="*{price}"></span>
+        </label>
+        <label>Tồn kho
+            <input type="number" min="0" th:field="*{stock}">
+            <span class="error" th:errors="*{stock}"></span>
+        </label>
+        <label>URL hình ảnh
+            <input type="text" th:field="*{imageUrl}">
+        </label>
+        <label>Mô tả
+            <textarea th:field="*{description}"></textarea>
+        </label>
+        <button type="submit">Lưu</button>
+        <a class="button secondary" th:href="@{/admin/products}">Quay lại</a>
+    </form>
+</main>
+</body>
+</html>

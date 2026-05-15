@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý danh mục</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/products}">Trang chủ</a>
+    <a th:href="@{/admin/categories}">Danh mục</a>
+    <a th:href="@{/admin/products}">Sản phẩm</a>
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+</nav>
+<main>
+    <div class="page-title">
+        <h1>Quản lý danh mục</h1>
+        <a class="button" th:href="@{/admin/categories/new}">Thêm danh mục</a>
+    </div>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <p class="success" th:if="${success}" th:text="${success}"></p>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Mô tả</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="category : ${categories}">
+            <td th:text="${category.id}"></td>
+            <td th:text="${category.name}"></td>
+            <td th:text="${category.description}"></td>
+            <td class="actions">
+                <a class="button secondary" th:href="@{/admin/categories/{id}/edit(id=${category.id})}">Sửa</a>
+                <form th:action="@{/admin/categories/{id}/delete(id=${category.id})}" method="post">
+                    <button class="danger" type="submit">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
